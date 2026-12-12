@@ -12,53 +12,60 @@
     <body>
         <main class="login-container">
 
-            <form id="formLogin">
+            <h1 class="titulo">Vira-Página</h1>
 
-                <div class="opcoes">
+            <div class="form-container">
+                <div class="formulario">
 
-                    <div>
-                        <select id="grupo" name="grupo" required>
-                            <option value="">Selecione o grupo</option>
-                            <option value="Grupo 1">Grupo 1</option>
-                            <option value="Grupo 2">Grupo 2</option>
-                            <option value="Grupo 3">Grupo 3</option>
-                            <option value="Grupo 4">Grupo 4</option>
-                        </select>
+                    <div class="opcao-adm">
+                        <label for="adm">Adm</label>
+                        <input type="checkbox"
+                               id="adm"
+                               name="adm">
+                        <br>
                     </div>
 
-                    <div>
-                        <select id="nome" name="nome" required disabled>
-                            <option value="">Selecione o nome</option>
-                        </select>
-                    </div>
+                    <br><br>
 
+                    <form id="formLogin">
+                        <div class="opcoes">
+
+                            <div>
+                                <select id="grupo" name="grupo" required>
+                                    <option value="">Selecione seu grupo</option>
+                                    <option value="Grupo 1">Grupo 1</option>
+                                    <option value="Grupo 2">Grupo 2</option>
+                                    <option value="Grupo 3">Grupo 3</option>
+                                    <option value="Grupo 4">Grupo 4</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <select id="nome" name="nome" required disabled>
+                                    <option value="">Nome</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="campo-senha">
+                            <label for="senha" class="senha">Senha</label><br>
+                            <input type="password"
+                                   id="senha"
+                                   name="senha"
+                                   required>
+                        </div>
+
+                        <br><br><br><br>
+
+                        <button type="submit">Entrar</button>
+
+                        <p id="mensagem"></p>
+                    </form>
                 </div>
-
-                <div class="campo-senha">
-                    <label for="senha">Senha</label>
-                    <input
-                        type="password"
-                        id="senha"
-                        name="senha"
-                        required
-                    >
-                </div>
-
-                <div class="opcao-adm">
-                    <label for="adm">ADM</label>
-                    <input
-                        type="checkbox"
-                        id="adm"
-                        name="adm"
-                    >
-                </div>
-
-                <button type="submit">Entrar</button>
-
-                <p id="mensagem"></p>
-
-            </form>
-
+            </div>                    
         </main>
 
         <script src="../js/script.js" defer></script>

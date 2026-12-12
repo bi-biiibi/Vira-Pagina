@@ -1,0 +1,190 @@
+@font-face
+{
+    font-family: 'BirdsOfParadise';
+    src: url('../fontes/Birds of Paradise © PERSONAL USE ONLY.ttf');
+}
+
+@font-face {
+    font-family: 'DeFonte';
+    src: url(../fontes/DeFonte\ reduced\ Normale.otf);
+}
+
+body
+{
+    background-color: rgb(233,232,229);
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgb(233,232,229);
+
+    position: relative;
+    isolation: isolate;
+}
+
+body::before
+{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        url('../img/livroLogin.png'),
+        url('../img/polkaBackground.png');
+
+    background-repeat: no-repeat, repeat;
+    background-position: 40rem 20rem, center;
+    background-size: 15rem, 100rem;
+
+    opacity: 0.5;
+}
+
+body::after
+{
+    content: "";
+    position: fixed;
+    inset: -40%;
+    z-index: -1;
+
+    transform: rotate(20deg);
+
+    background-image: url('../img/livroLogin.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 55rem;
+    background-position: 40rem 53rem;
+
+    opacity: 1;
+}
+
+.titulo
+{
+    text-align: center;
+
+    margin-top: 2rem;
+
+    color: rgb(56, 109, 165);
+    text-shadow: 2px 2px 0px rgb(0, 0, 0);
+    font-family: 'BirdsOfParadise';
+
+    font-size: 80px;
+}
+
+.form-container
+{
+    background-color: rgb(1, 42, 85);
+
+    height: 62vh;
+    width: 65vw;
+
+    margin: 0rem auto;
+    border-radius: 2rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.formulario
+{
+    font-family: 'DeFonte';
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.opcao-adm
+{
+    font-size: 20px;
+    font-family: 'DeFonte';
+
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.opcoes
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    gap: 2.5rem;
+}
+
+#adm
+{
+    appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid rgb(233,232,229);
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    width: 28px;
+    height: 28px;
+}
+
+#adm:checked
+{
+    background-color: rgb(233,232,229);
+    box-shadow: inset 0 0 0 4px rgb(1, 42, 85);
+}
+
+select
+{
+    border-radius: 20px;
+    padding-left: 15px;
+
+    height: 2rem;
+    width: 25rem;
+
+    font-family: 'DeFonte';
+}
+
+#senha
+{
+    border-radius: 20px;
+
+    height: 2rem;
+    width: 52.5rem;
+}
+
+button
+{
+    font-family: 'DeFonte';
+
+    color: rgb(233,232,229);
+    background-color: rgb(56, 109, 165);
+
+    border-radius: 40px;
+
+    height: 3rem;
+    width: 30rem;
+}
+
+#formLogin
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.senha
+{
+    color: rgb(159, 186, 212);
+
+    font-size: 18px;
+    padding-left: 6px;
+}
