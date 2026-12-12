@@ -1,0 +1,13 @@
+# Arquivos de ambiente e senhas
+.env
+backend/.env
+
+# Dependências do Node.js
+node_modules/
+
+# Arquivos temporários
+*.log
+.DS_Store
+
+# Configurações locais do VS Code
+.vscode/

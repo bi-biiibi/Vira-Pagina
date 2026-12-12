@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
+
+        <title>Vira-Página</title>
+    </head>
+
+    <body>
+        <main class="login-container">
+
+            <form id="formLogin">
+
+                <div class="opcoes">
+
+                    <div>
+                        <select id="grupo" name="grupo" required>
+                            <option value="">Selecione o grupo</option>
+                            <option value="Grupo 1">Grupo 1</option>
+                            <option value="Grupo 2">Grupo 2</option>
+                            <option value="Grupo 3">Grupo 3</option>
+                            <option value="Grupo 4">Grupo 4</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <select id="nome" name="nome" required disabled>
+                            <option value="">Selecione o nome</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="campo-senha">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        required
+                    >
+                </div>
+
+                <div class="opcao-adm">
+                    <label for="adm">ADM</label>
+                    <input
+                        type="checkbox"
+                        id="adm"
+                        name="adm"
+                    >
+                </div>
+
+                <button type="submit">Entrar</button>
+
+                <p id="mensagem"></p>
+
+            </form>
+
+        </main>
+
+        <script src="../js/script.js" defer></script>
+    </body>
+</html>
