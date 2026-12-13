@@ -188,3 +188,114 @@ button
     font-size: 18px;
     padding-left: 6px;
 }
+
+/*----------------------------------------------------------------------------------------*/
+
+/* NOTEBOOKS E TELAS MENORES */
+@media screen and (max-width: 1365px) {
+
+}
+
+/* TABLETS */
+@media screen and (max-width: 1023px) {
+
+}
+
+/* CELULARES */
+@media screen and (max-width: 767px)
+{
+    .titulo
+    {
+        margin-top: 2.5rem;
+        font-size: 50px;
+    }
+
+    body::after
+    {
+        transform: rotate(0deg);
+
+        background-size: 28rem;
+        background-position: 6.5rem 46rem;
+    }
+
+    .form-container
+    {
+        height: 50vh;
+        width: 72vw;
+
+        border-radius: 1.5rem;
+    }
+
+    button
+    {
+        height: 1.8rem;
+        width: 5rem;
+
+        margin-top: -3rem;
+    }
+
+    .opcoes
+    {
+        flex-direction: column;
+    }
+
+    select
+    {
+        height: 1.5rem;
+        width: 13.5rem;
+    }
+
+    #senha
+    {
+        height: 1.5rem;
+        width: 12.5rem;
+
+        padding-left: 15px;
+    }
+
+    .opcao-adm
+    {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+
+        font-size: 15px;
+        gap: 0.3rem;
+    }
+
+    #adm
+    {
+        width: 16px;
+        height: 16px;
+    }
+
+    .formulario
+    {
+        margin-top: 0.8rem;
+    }
+
+    .senha
+    {
+        font-size: 13px;
+    }
+
+    .nome
+    {
+        margin-top: -1.5rem;
+    }
+
+    .campo-senha
+    {
+        margin-top: -0.8rem;
+    }
+
+    #mensagem
+    {
+        font-size: 10px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media screen and (max-width: 480px) {
+
+}
