@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../css/style.css">
+
+        <title>Vira-Página</title>
+    </head>
+
+    <body>
+        <main class="login-container">
+
+            <h1 class="titulo">Vira-Página</h1>
+
+            <div class="form-container">
+                <div class="formulario">
+
+                    <div class="opcao-adm">
+                        <label for="adm">Adm</label>
+                        <input type="checkbox"
+                               id="adm"
+                               name="adm">
+                        <br>
+                    </div>
+
+                    <br><br>
+
+                    <form id="formLogin">
+                        <div class="opcoes">
+
+                            <div>
+                                <select id="grupo" name="grupo" required>
+                                    <option value="">Selecione seu grupo</option>
+                                    <option value="Grupo 1">Grupo 1</option>
+                                    <option value="Grupo 2">Grupo 2</option>
+                                    <option value="Grupo 3">Grupo 3</option>
+                                    <option value="Grupo 4">Grupo 4</option>
+                                </select>
+                            </div>
+
+                            <div class="nome">
+                                <select id="nome" name="nome" required disabled>
+                                    <option value="">Nome</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <br><br>
+
+                        <div class="campo-senha">
+                            <label for="senha" class="senha">Senha</label><br>
+                            <input type="password"
+                                   id="senha"
+                                   name="senha"
+                                   required>
+                        </div>
+
+                        <br><br><br><br>
+
+                        <button type="submit">Entrar</button>
+
+                        <p id="mensagem"></p>
+                    </form>
+                </div>
+            </div>                    
+        </main>
+
+        <script src="../js/script.js" defer></script>
+    </body>
+</html>
