@@ -22,9 +22,12 @@ async function carregarUsuario() {
 
     try {
 
-        const resposta = await fetch("/api/usuario", {
-            credentials: "include"
-        });
+        const resposta = await fetch(
+            "https://vira-pagina-backend.onrender.com/api/usuario",
+            {
+                credentials: "include"
+            }
+        );
 
         if (!resposta.ok) {
             throw new Error("Não foi possível identificar o usuário.");
@@ -78,7 +81,12 @@ async function carregarLivros() {
 
     try {
 
-        const resposta = await fetch("/api/livros");
+        const resposta = await fetch(
+            "https://vira-pagina-backend.onrender.com/api/livros",
+            {
+                credentials: "include"
+            }
+        );
 
         if (!resposta.ok) {
             throw new Error("Não foi possível carregar os materiais.");
