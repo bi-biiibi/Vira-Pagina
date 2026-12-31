@@ -159,22 +159,6 @@ async function cadastrarUsuarios(db)
         );
 
     }
-
-    // Definir senha do administrador
-    const senhaAdm = "Adms@DGM";
-    const senhaHashAdm = await bcrypt.hash(senhaAdm, 10);
-
-    const [resultado] = await db.execute
-    (
-        `UPDATE usuarios
-        SET senha = ?
-        WHERE nome = 'Adms'
-        AND grupo IS NULL
-        AND classe = 'Adm'`,
-        [senhaHashAdm]
-    );
-
-    console.log("Administradores atualizados:", resultado.affectedRows);
 }
 
 module.exports = cadastrarUsuarios;

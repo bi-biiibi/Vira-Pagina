@@ -1,3 +1,6 @@
+require("dotenv").config({
+    path: require("path").join(__dirname, ".env.tidb")
+});
 
 const express = require("express");
 const mysql = require("mysql2/promise");
@@ -10,13 +13,8 @@ const multer = require("multer");
 const fs = require("fs");
 const pdfParse = require("pdf-parse");
 
-require("dotenv").config
-({
-    path: path.join(__dirname, ".env")
-});
-
 const app = express();
-const PORTA = 3000;
+const PORTA = process.env.PORT || 3000;
 
 const pastaCapas = path.join(__dirname, "uploads", "capas");
 const pastaPDFs = path.join(__dirname, "uploads", "pdfs");
@@ -148,16 +146,18 @@ app.use(cors());
 app.use(express.json());
 
 // Conexão com o banco de dados
-const db = mysql.createPool
-({
-    host: "localhost",
-    port: 3306,
+const db = mysql.createPool({
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 4000),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: "ViraPagina",
-
-    // Permite recuperar a chave pública do MySQL
-    allowPublicKeyRetrieval: true
+    ssl: {
+        rejectUnauthorized: true
+    },
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
 // Testar conexão com MySQL

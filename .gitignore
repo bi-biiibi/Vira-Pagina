@@ -1,6 +1,7 @@
 # Arquivos de ambiente e senhas
 .env
 .env.*
+.env.tidb
 backend/.env
 
 # Dependências do Node.js
@@ -25,3 +26,6 @@ backend/uploads/
 
 # Capas dos livros
 img/capas/
+
+# Backup do banco de dados
+*.sql
