@@ -122,7 +122,7 @@ formulario.addEventListener("submit", async function(event) {
 
             if (resultado.classe === "Adm") {
 
-                window.location.href = "adm.html";
+                window.location.href = "/html/adm.html";
 
             } else {
 

@@ -296,7 +296,7 @@ function exibirLivros(livros) {
         const capa = document.createElement("img");
 
         capa.classList.add("capa-livro");
-        capa.src = livro.capa;
+        capa.src = `https://vira-pagina-backend.onrender.com${livro.capa}`;
         capa.alt = `Capa de ${livro.titulo}`;
         capa.loading = "lazy";
 
