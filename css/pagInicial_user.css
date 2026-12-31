@@ -1,0 +1,596 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+    background-color: rgb(239, 239, 243);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202020;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    width: 100%;
+    min-height: 90px;
+    margin: 0;
+    padding: 12px 25px;
+
+    background-color: rgb(0, 35, 73);
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 110px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* PESQUISA */
+
+.barra-pesquisa {
+    flex: 1;
+    max-width: none;
+    min-width: 150px;
+    height: 44px;
+
+    margin-left: 10px;
+    margin-right: 10px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: #52799f;
+    border-radius: 30px;
+    padding: 0 15px;
+}
+
+.barra-pesquisa button {
+    flex-shrink: 0;
+
+    border: none;
+    background: none;
+    color: white;
+
+    font-size: 28px;
+}
+
+.icone-pesquisa {
+    display: inline-block;
+    transform: rotate(-20deg);
+}
+
+.barra-pesquisa input {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    padding-left: 12px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: white;
+    font-size: 15px;
+}
+
+.barra-pesquisa input::placeholder {
+    color: white;
+    opacity: 1;
+}
+
+/* FILTROS */
+
+.area-filtros {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.botao-filtros {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    border: none;
+    background: transparent;
+}
+
+.botao-filtros span {
+    width: 35px;
+    height: 3px;
+
+    background-color: white;
+    border-radius: 5px;
+    position: relative;
+}
+
+.botao-filtros span:nth-child(2)::after,
+.botao-filtros span:nth-child(3)::after {
+    content: "";
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    background-color: white;
+    border: 2px solid rgb(0, 35, 73);
+    border-radius: 50%;
+
+    top: -5px;
+}
+
+.botao-filtros span:nth-child(2)::after {
+    left: 10px;
+}
+
+.botao-filtros span:nth-child(3)::after {
+    left: 23px;
+}
+
+.menu-filtros {
+    display: none;
+
+    position: absolute;
+    z-index: 10;
+    top: 55px;
+    right: -15px;
+
+    width: 210px;
+    padding: 22px;
+
+    background-color: #dedde3;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.menu-filtros.aberto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-filtros label {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.menu-filtros select {
+    width: 100%;
+    padding: 10px;
+
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+
+    font-size: 14px;
+}
+
+/* PERFIL */
+
+.perfil-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-left: 0;
+
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.icone-usuario {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.icone-usuario img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+/* NAVEGAÇÃO DOS GÊNEROS */
+
+.navegacao-generos {
+    width: 100%;
+    max-width: none;
+    min-height: 46px;
+
+    margin: 0 auto;
+    gap: 10px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: white;
+}
+
+.lista-generos {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    flex-wrap: nowrap;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    width: 100%;
+
+    gap: 0;
+}
+
+.lista-generos::-webkit-scrollbar {
+    display: none;
+}
+
+.genero {
+    height: 100%;
+    padding: 0 13px;
+
+    flex-shrink: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #333;
+    font-size: 14px;
+    white-space: nowrap;
+
+    flex: 0 0 12.5%;
+    min-width: 0;
+    text-align: center;
+}
+
+.genero:hover,
+.genero.ativo {
+    color: rgb(0, 35, 73);
+    font-weight: bold;
+    border-bottom: 3px solid rgb(0, 35, 73);
+}
+
+.seta-generos {
+    width: 35px;
+    height: 46px;
+    flex-shrink: 0;
+
+    border: none;
+    background: white;
+
+    color: rgb(0, 35, 73);
+    font-size: 32px;
+}
+
+/* CATÁLOGO */
+
+.catalogo {
+    width: 100%;
+    max-width: none;
+    min-height: 600px;
+
+    margin: 0 auto;
+    padding: 35px 40px;
+
+    background-color: rgb(233, 232, 229);
+}
+
+.cabecalho-catalogo {
+    margin-bottom: 30px;
+}
+
+.cabecalho-catalogo h1 {
+    font-size: 24px;
+    font-weight: normal;
+    color: rgb(0, 35, 73);
+}
+
+.cabecalho-catalogo p {
+    margin-top: 7px;
+    color: #666;
+    font-size: 13px;
+}
+
+/* GRADE DE MATERIAIS */
+
+.grade-livros {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    column-gap: 30px;
+    row-gap: 40px;
+}
+
+.mensagem-catalogo {
+    grid-column: 1 / -1;
+
+    padding: 60px 10px;
+
+    text-align: center;
+    color: #555;
+}
+
+/* CARTÕES DOS MATERIAIS */
+
+.livro-card {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.capa-livro {
+    width: 75%;
+    max-width: 190px;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+    box-shadow: 0 3px 8px #0002;
+
+    transition: transform 0.2s ease;
+}
+
+.livro-card:hover .capa-livro {
+    transform: translateY(-5px);
+}
+
+.livro-card h2 {
+    width: 100%;
+    margin-top: 12px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    overflow-wrap: break-word;
+}
+
+.livro-card > p {
+    margin-top: 5px;
+
+    font-size: 12px;
+    color: #555;
+}
+
+.livro-card .categoria-livro {
+    margin-top: 9px;
+    padding: 5px 11px;
+
+    background-color: #d4dce5;
+    color: #00305a;
+
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.livro-card .generos-livro {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #777;
+}
+
+/* NOTEBOOKS E TELAS MÉDIAS */
+
+@media (max-width: 1200px) {
+
+    .cabecalho {
+        gap: 8px;
+        padding: 12px 20px;
+    }
+
+    .logo img {
+        width: 125px;
+    }
+
+    .barra-pesquisa {
+        max-width: none;
+    }
+
+    .perfil-usuario {
+        font-size: 13px;
+    }
+
+    .grade-livros {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px;
+    }
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    .cabecalho {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .logo img {
+        width: 105px;
+    }
+
+    .barra-pesquisa {
+        height: 40px;
+    }
+
+    .perfil-usuario {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .icone-usuario {
+        width: 38px;
+        height: 38px;
+    }
+
+    .catalogo {
+        padding: 30px 25px;
+    }
+
+    .grade-livros {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+
+    .cabecalho {
+        min-height: auto;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        margin-top: 12px;
+        padding: 14px;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .perfil-usuario {
+        margin-left: auto;
+        font-size: 12px;
+    }
+
+    .barra-pesquisa {
+        order: 4;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .area-filtros {
+        order: 3;
+    }
+
+    .navegacao-generos {
+        height: 45px;
+    }
+
+    .lista-generos {
+        justify-content: flex-start;
+    }
+
+    .genero {
+        padding: 0 14px;
+    }
+
+    .catalogo {
+        padding: 25px 15px;
+    }
+
+    .cabecalho-catalogo h1 {
+        font-size: 21px;
+    }
+
+    .grade-livros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 18px;
+        row-gap: 30px;
+    }
+
+    .capa-livro {
+        max-width: 165px;
+    }
+
+    .livro-card h2 {
+        font-size: 14px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 360px) {
+
+    .cabecalho {
+        padding: 10px;
+    }
+
+    .logo img {
+        width: 85px;
+    }
+
+    .perfil-usuario {
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .icone-usuario {
+        width: 34px;
+        height: 34px;
+    }
+
+    .catalogo {
+        padding: 22px 12px;
+    }
+
+    .grade-livros {
+        column-gap: 12px;
+        row-gap: 25px;
+    }
+
+    .capa-livro {
+        max-width: 145px;
+    }
+
+    .livro-card h2 {
+        font-size: 13px;
+    }
+}

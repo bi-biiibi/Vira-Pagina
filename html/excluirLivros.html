@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/excluirLivros.css">
+
+    <title>Vira-Página | Excluir Livros</title>
+</head>
+<body>
+
+    <header class="cabecalho-admin">
+        <nav class="barra-navegacao">
+            <a href="cadastroLivros.html">Gerenciar catálogo</a>
+            <a href="gerenciarGrupos.html">Gerenciar grupos</a>
+        </nav>
+    </header>
+
+    <main class="container-exclusao">
+
+        <h1>Excluir Livros</h1>
+
+        <section class="painel-exclusao">
+
+            <form id="formPesquisa">
+                <input
+                    type="search"
+                    id="pesquisaMaterial"
+                    placeholder="Informe o título ou autor desejado"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Buscar</button>
+            </form>
+
+            <div
+                class="resultados-pesquisa"
+                id="resultadosPesquisa"
+            >
+                <p class="mensagem-inicial">
+                    Pesquise um livro ou autor para começar.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="botaoExcluir"
+                disabled
+            >
+                Excluir
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="../js/excluirLivros.js"></script>
+
+</body>
+</html>

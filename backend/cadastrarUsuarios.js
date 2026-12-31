@@ -125,18 +125,28 @@ const usuarios = [
         grupo: "Grupo 4",
         senha: "Ygor@445",
         classe: "Usuario"
+    },
+
+    //---------------------------------------------------------------------------------------
+
+    {
+        nome: "Teste",
+        grupo: "Grupo 5",
+        senha: "teste",
+        classe: "Usuario"
     }
 ];
 
 
 // Cadastrar usuários no banco de dados
-async function cadastrarUsuarios(db) {
-
-    for (const usuario of usuarios) {
-
+async function cadastrarUsuarios(db)
+{
+    for (const usuario of usuarios)
+    {
         const senhaHash = await bcrypt.hash(usuario.senha, 10);
 
-        await db.execute(
+        await db.execute
+        (
             `INSERT IGNORE INTO usuarios
             (nome, grupo, senha, classe)
             VALUES (?, ?, ?, ?)`,
@@ -152,10 +162,10 @@ async function cadastrarUsuarios(db) {
 
     // Definir senha do administrador
     const senhaAdm = "Adms@DGM";
-
     const senhaHashAdm = await bcrypt.hash(senhaAdm, 10);
 
-    const [resultado] = await db.execute(
+    const [resultado] = await db.execute
+    (
         `UPDATE usuarios
         SET senha = ?
         WHERE nome = 'Adms'

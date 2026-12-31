@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/editarLivros.css">
+
+    <title>Vira-Página | Editar catálogo</title>
+</head>
+
+<body>
+
+    <header class="cabecalho-admin">
+        <nav class="barra-navegacao">
+            <a href="cadastroLivros.html">Gerenciar catálogo</a>
+            <a href="gerenciarGrupos.html">Gerenciar grupos</a>
+        </nav>
+    </header>
+
+    <main class="container-edicao">
+
+        <h1>Editar Livros</h1>
+
+        <!-- PESQUISA -->
+        <section class="painel-edicao" id="painelPesquisa">
+
+            <form id="formPesquisa">
+
+                <input
+                    type="search"
+                    id="pesquisaMaterial"
+                    placeholder="Informe o título ou autor desejado"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Buscar</button>
+
+            </form>
+
+            <div class="resultados-pesquisa" id="resultadosPesquisa">
+                <p class="mensagem-inicial">
+                    Pesquise um livro ou autor para começar.
+                </p>
+            </div>
+
+            <button type="button" id="botaoEditar" disabled>
+                Editar
+            </button>
+
+        </section>
+
+
+        <!-- FORMULÁRIO DE EDIÇÃO -->
+        <section class="painel-edicao formulario-edicao" id="painelFormulario" hidden>
+
+            <h2 id="tituloFormulario">Editar material</h2>
+
+            <form id="formEdicao" enctype="multipart/form-data">
+
+                <div class="campo">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" name="titulo" required>
+                </div>
+
+                <div class="campo" id="campoAutor">
+                    <label for="autor">Autor(a)</label>
+                    <input type="text" id="autor" name="autor">
+                </div>
+
+                <div class="campo" id="campoCategoria">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria">
+                        <option value="Livro">Livro</option>
+                        <option value="HQ">HQ</option>
+                        <option value="Mangá">Mangá</option>
+                    </select>
+                </div>
+
+                <div class="campo" id="campoNumero" hidden>
+                    <label for="numero">Número do volume</label>
+                    <input type="number" id="numero" name="numero" min="0">
+                </div>
+
+                <div class="campo" id="campoSinopse">
+                    <label for="sinopse">Sinopse</label>
+                    <textarea id="sinopse" name="sinopse"></textarea>
+                </div>
+
+                <div class="campo" id="campoGeneros">
+                    <span class="titulo-generos">Gêneros</span>
+                    <div class="lista-generos" id="listaGeneros"></div>
+                </div>
+
+                <div class="campo">
+                    <label>Imagem atual</label>
+                    <img id="previewCapa" src="../img/user.png" alt="Capa atual">
+                </div>
+
+                <div class="campo">
+                    <label for="novaCapa">Alterar capa</label>
+                    <input type="file" id="novaCapa" name="capa" accept="image/png,image/jpeg,image/webp">
+                </div>
+
+                <div class="campo" id="campoPdf">
+                    <label for="novoPdf">Substituir PDF</label>
+                    <input type="file" id="novoPdf" name="pdf" accept="application/pdf">
+                </div>
+
+                <div class="botoes-formulario">
+                    <button type="submit">Salvar alterações</button>
+                    <button type="button" id="botaoCancelar">Cancelar</button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="../js/editarLivros.js"></script>
+
+</body>
+</html>

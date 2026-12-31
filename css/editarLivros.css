@@ -1,0 +1,333 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: rgb(233, 232, 229);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+}
+
+/* CABEÇALHO */
+
+.cabecalho-admin {
+    width: 100%;
+    min-height: 75px;
+    background-color: #013267;
+}
+
+.barra-navegacao {
+    width: 82%;
+    min-height: 75px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+.barra-navegacao a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+/* CONTAINER */
+
+.container-edicao {
+    width: 86%;
+    max-width: 1250px;
+    margin: 0 auto 4rem;
+    padding: 1.5rem 2.5rem 3rem;
+}
+
+.container-edicao h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.7rem;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 2rem;
+}
+
+/* PAINÉIS */
+
+.painel-edicao {
+    width: 100%;
+    min-height: 350px;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    background-color: rgb(222, 221, 216);
+}
+
+/* PESQUISA */
+
+#formPesquisa {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#pesquisaMaterial {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    border-radius: 2rem;
+    padding: 0.9rem 1.2rem;
+    background-color: rgb(212, 211, 207);
+    font-size: 1rem;
+}
+
+#formPesquisa button,
+#botaoEditar,
+.botoes-formulario button {
+    border: none;
+    border-radius: 2rem;
+    padding: 0.8rem 1.8rem;
+    background-color: rgb(71, 121, 164);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#formPesquisa button:hover,
+#botaoEditar:hover,
+.botoes-formulario button:hover {
+    background-color: #013267;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* RESULTADOS */
+
+.resultados-pesquisa {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 180px;
+    margin-bottom: 1.5rem;
+}
+
+.mensagem-inicial {
+    text-align: center;
+    color: #666;
+    margin-top: 3rem;
+}
+
+.resultado-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    background-color: rgb(238, 237, 234);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.resultado-item:hover {
+    background-color: #d1dce5;
+}
+
+.resultado-item.selecionado {
+    background-color: #c4d5e5;
+    outline: 2px solid rgb(71, 121, 164);
+}
+
+.resultado-titulo {
+    font-weight: bold;
+}
+
+.resultado-tipo {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* BOTÃO EDITAR */
+
+#botaoEditar {
+    display: block;
+    margin: 1.5rem auto 0;
+    min-width: 130px;
+}
+
+/* FORMULÁRIO */
+
+.formulario-edicao {
+    margin-top: 2rem;
+}
+
+.formulario-edicao h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2rem;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 2rem;
+}
+
+#formEdicao {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.campo label,
+.titulo-generos {
+    margin-left: 0.5rem;
+    font-size: 1rem;
+}
+
+.campo input[type="text"],
+.campo input[type="number"],
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: none;
+    outline: none;
+    border-radius: 2rem;
+    background-color: rgb(212, 211, 207);
+    font-size: 1rem;
+}
+
+.campo textarea {
+    height: 10rem;
+    resize: vertical;
+    border-radius: 1rem;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    box-shadow: 0 0 0 2px rgb(71, 121, 164);
+}
+
+/* GÊNEROS */
+
+.lista-generos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.genero {
+    cursor: pointer;
+}
+
+.genero input {
+    position: absolute;
+    opacity: 0;
+}
+
+.genero span {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    background-color: rgb(212, 211, 207);
+    color: #444;
+}
+
+.genero input:checked + span {
+    background-color: rgb(71, 121, 164);
+    color: white;
+    font-weight: bold;
+}
+
+/* ARQUIVOS */
+
+.campo input[type="file"] {
+    font-size: 0.9rem;
+}
+
+.campo input[type="file"]::file-selector-button {
+    padding: 0.7rem 1rem;
+    margin-right: 0.6rem;
+    border: none;
+    border-radius: 2rem;
+    background-color: rgb(40, 96, 151);
+    color: white;
+    cursor: pointer;
+}
+
+#previewCapa {
+    width: 140px;
+    max-height: 210px;
+    object-fit: contain;
+    object-position: left;
+    border-radius: 0.4rem;
+}
+
+/* BOTÕES DO FORMULÁRIO */
+
+.botoes-formulario {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .barra-navegacao {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .barra-navegacao a {
+        font-size: 1rem;
+    }
+
+    .container-edicao {
+        width: 96%;
+        padding: 1.5rem 0.5rem;
+    }
+
+    .container-edicao h1 {
+        font-size: 2rem;
+    }
+
+    .painel-edicao {
+        padding: 1.2rem;
+    }
+
+    #formPesquisa {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #formPesquisa button {
+        width: 100%;
+    }
+
+    .resultado-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .botoes-formulario {
+        flex-direction: column;
+    }
+
+    .botoes-formulario button {
+        width: 100%;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}

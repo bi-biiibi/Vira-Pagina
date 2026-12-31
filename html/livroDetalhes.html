@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/livroDetalhes.css">
+
+    <title>Vira-Página | Detalhes do material</title>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <!-- Logo -->
+        <a href="pagInicial_user.html" class="logo">
+            <img src="../img/viraPagina_logo.png" alt="logo">
+        </a>
+
+        <!-- Pesquisa -->
+        <form class="barra-pesquisa" id="formPesquisa">
+
+            <button type="submit" aria-label="Pesquisar">
+                <span class="icone-pesquisa">⌕</span>
+            </button>
+
+            <input
+                type="search"
+                id="pesquisa"
+                placeholder="O que você está procurando?"
+                autocomplete="off"
+            >
+
+        </form>
+
+        <!-- Perfil do usuário -->
+        <div class="perfil-usuario">
+
+            <div class="icone-usuario">
+                <a href="perfilUser.html">
+                    <img src="../img/user.png" alt="fotoUsuario">
+                </a>
+            </div>
+
+                <span id="saudacaoUsuario">
+                    Boa leitura!
+                </span>
+
+        </div>
+
+    </header>
+
+    <main class="pagina-detalhes">
+
+        <!-- INFORMAÇÕES DO MATERIAL -->
+        <section class="informacoes-material">
+
+            <div class="capa-material">
+                <img id="capaMaterial" src="" alt="Capa do material">
+            </div>
+
+            <div class="dados-material">
+
+                <div class="titulo-acoes">
+
+                    <h1 id="tituloMaterial"></h1>
+
+                    <div class="botoes-listas">
+
+                        <!-- Favoritos -->
+                        <button id="btnFavorito" type="button" aria-label="Adicionar aos favoritos">
+                            <svg class="icone" viewBox="0 0 16 16" width="24" height="24">
+                                <path fill="currentColor" d="M8 14.25S1 10.25 1 5.5A3.5 3.5 0 0 1 8 4.1a3.5 3.5 0 0 1 7 1.4c0 4.75-7 8.75-7 8.75Z"/>
+                            </svg>
+                            <span class="texto-tooltip">Adicionar aos favoritos</span>
+                        </button>
+
+                        <!-- Ler mais tarde -->
+                        <button id="btnLerMaisTarde" type="button" aria-label="Ler mais tarde">
+                            <svg class="icone" viewBox="0 0 16 16" width="24" height="24">
+                                <path fill="currentColor" d="M3 2.75A2.75 2.75 0 0 1 5.75 0h4.5A2.75 2.75 0 0 1 13 2.75v12.19a.75.75 0 0 1-1.16.63L8 12.97l-3.84 2.6A.75.75 0 0 1 3 14.94V2.75Z"/>
+                            </svg>
+                            <span class="texto-tooltip">Ler mais tarde</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="autor">
+                    <span id="autorMaterial"></span>
+                </p>
+
+                <div class="generos">
+                    <strong>Gêneros:</strong>
+                    <div id="generosMaterial"></div>
+                </div>
+
+                <div class="sinopse">
+                    <h2>Sinopse</h2>
+                    <p id="sinopseMaterial"></p>
+                </div>
+
+            </div>
+
+            <!-- LEITURA E PROGRESSO GERAL -->
+            <div class="area-leitura">
+
+                <button id="btnLeitura" type="button">
+                    Começar leitura
+                </button>
+
+                <div class="barra-progresso-geral">
+                    <div
+                        id="progressoGeral"
+                        class="progresso-preenchido"
+                    ></div>
+                </div>
+
+                <p id="porcentagemGeral">0% concluído</p>
+
+            </div>
+
+        </section>
+
+        <!-- VOLUMES -->
+        <section class="secao-volumes">
+
+            <div class="cabecalho-volumes">
+
+                <h2>
+                    Volumes |
+                    <span id="quantidadeVolumes">0</span>
+                </h2>
+
+                <p id="volumesFinalizados">
+                    0 Finalizados
+                </p>
+
+            </div>
+
+            <div id="listaVolumes" class="lista-volumes">
+                <!-- Os volumes serão adicionados pelo JavaScript -->
+            </div>
+
+        </section>
+
+
+        
+        <section id="leitorPDF" class="leitor-pdf" hidden>
+
+            <!-- CABEÇALHO DO LEITOR -->
+            <header class="cabecalho-leitor">
+
+                <!-- VOLTAR -->
+                <button id="btnVoltar" type="button">
+                    &lt; Voltar
+                </button>
+
+                <!-- NOME DA OBRA -->
+                <h2 id="tituloObra">Nome da obra</h2>
+
+                <!-- USUÁRIO -->
+                <div class="perfil-leitor">
+
+                    <a href="perfilUser.html" class="icone-usuario">
+                        <img src="../img/user.png" alt="Perfil do usuário">
+                    </a>
+
+                    <span id="saudacaoLeitor">Boa leitura!</span>
+
+                </div>
+
+            </header>
+
+
+            <!-- ÁREA CENTRAL DO PDF -->
+            <div class="area-pdf">
+
+                <button id="paginaAnterior" type="button"
+                        aria-label="Página anterior">
+                    ❮
+                </button>
+
+                <div class="visualizador-pdf">
+                    <canvas id="canvasPDF"></canvas>
+                </div>
+
+                <button id="proximaPagina" type="button"
+                        aria-label="Próxima página">
+                    ❯
+                </button>
+
+            </div>
+
+
+            <!-- PROGRESSO DA LEITURA -->
+            <footer class="rodape-leitor">
+                <p id="totalPaginas">Carregando PDF...</p>
+
+                <div class="barra-progresso-leitor">
+                    <div id="progressoLeitor"></div>
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/livroDetalhes.js"></script>
+
+</body>
+
+</html>

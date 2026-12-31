@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/cadastroLivros.css">
+
+    <title>Vira-Página | Cadastrar livros</title>
+</head>
+
+<body>
+
+    <header class="cabecalho-admin">
+        <a href="adm.html">
+            <img src="../img/viraPagina_logo.png" alt="">
+        </a>
+    </header>
+
+    <main class="container-cadastro">
+
+        <h1>Cadastrar Materiais</h1>
+
+        <form id="formCadastroLivro" enctype="multipart/form-data">
+
+            <!-- Informações principais -->
+            <section class="informacoes-principais">
+
+                <div class="campo">
+                    <label for="titulo">Título</label>
+                    <input
+                        type="text"
+                        id="titulo"
+                        name="titulo"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="autor">Autor(a)</label>
+                    <input
+                        type="text"
+                        id="autor"
+                        name="autor"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="sinopse">Sinopse</label>
+                    <textarea
+                        id="sinopse"
+                        name="sinopse"
+                        rows="5"
+                    ></textarea>
+                </div>
+
+            </section>
+
+            <!-- Categoria -->
+            <div class="campo">
+                <label for="categoria">Categoria</label>
+
+                <select id="categoria" name="categoria" required>
+                    <option value="" disabled selected>
+                        Selecione uma categoria
+                    </option>
+
+                    <option value="Livro">Livro</option>
+                    <option value="HQ">HQ</option>
+                    <option value="Mangá">Mangá</option>
+                </select>
+            </div>
+
+            <!-- Gêneros -->
+            <section class="generos-livro">
+
+                <label class="titulo-generos">Gêneros</label>
+
+                <div class="lista-generos">
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Romance">
+                        <span>Romance</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Drama">
+                        <span>Drama</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Terror">
+                        <span>Terror</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Ficção">
+                        <span>Ficção</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Comédia">
+                        <span>Comédia</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Fantasia">
+                        <span>Fantasia</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Aventura">
+                        <span>Aventura</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Suspense">
+                        <span>Suspense</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Biografia">
+                        <span>Biografia</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Religioso">
+                        <span>Religioso</span>
+                    </label>
+
+                    <label class="genero">
+                        <input type="checkbox" name="generos" value="Ação">
+                        <span>Ação</span>
+                    </label>
+
+                </div>
+
+            </section>
+
+            <!-- Capa -->
+            <section class="arquivos-livro">
+
+                <div class="campo">
+                    <label for="capa">Capa</label>
+
+                    <input
+                        type="file"
+                        id="capa"
+                        name="capa"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+                </div>
+
+            </section>
+
+            <!-- Botões -->
+            <div class="botoes-formulario">
+
+                <button type="submit" id="btnCadastrar">
+                    Cadastrar material
+                </button>
+
+                <button type="reset" id="btnLimpar">
+                    Limpar formulário
+                </button>
+
+            </div>
+
+        </form>
+
+                <!-- ================================= -->
+        <!-- CADASTRAR VOLUMES                 -->
+        <!-- ================================= -->
+
+        <section class="secao-volumes">
+
+            <h2>Cadastrar Volumes</h2>
+
+            <p class="descricao-volumes">
+                Selecione um material já cadastrado e adicione um ou mais volumes.
+            </p>
+
+            <form id="formCadastroVolume" enctype="multipart/form-data">
+
+                <!-- Selecionar material -->
+                <div class="campo">
+                    <label for="livroVolume">Material</label>
+
+                    <select id="livroVolume" name="livro_id" required>
+                        <option value="" disabled selected>
+                            Selecione um material
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Número do volume -->
+                <div class="campo">
+                    <label for="numeroVolume">Número do volume</label>
+
+                    <input
+                        type="number"
+                        id="numeroVolume"
+                        name="numero"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <!-- Título opcional -->
+                <div class="campo">
+                    <label for="tituloVolume">Título do volume (opcional)</label>
+
+                    <input
+                        type="text"
+                        id="tituloVolume"
+                        name="titulo"
+                        placeholder="Ex.: O início da jornada"
+                    >
+                </div>
+
+                <!-- Capa do volume -->
+                <div class="campo">
+
+                    <label for="capaVolume">Capa do volume</label>
+
+                    <input
+                        type="file"
+                        id="capaVolume"
+                        name="capa"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+
+                </div>
+
+                <!-- PDF -->
+                <section class="arquivos-livro">
+
+                    <div class="campo">
+                        <label for="pdfVolume">Arquivo PDF</label>
+
+                        <input
+                            type="file"
+                            id="pdfVolume"
+                            name="pdf"
+                            accept=".pdf,application/pdf"
+                            required
+                        >
+                    </div>
+
+                </section>
+
+                <!-- Botão -->
+                <div class="botoes-formulario">
+
+                    <button type="submit" id="btnCadastrarVolume">
+                        Cadastrar volume
+                    </button>
+
+                    <button type="reset" id="btnLimparVolume">
+                        Limpar formulário
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="../js/cadastroLivros.js"></script>
+
+</body>
+</html>

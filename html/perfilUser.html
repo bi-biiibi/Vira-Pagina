@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/perfilUser.css">
+
+    <title>Vira-Página | Perfil</title>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <a href="pagInicial_user.html" class="logo">
+            <img src="../img/viraPagina_logo.png" alt="Vira-Página">
+        </a>
+
+        <form class="barra-pesquisa" id="formPesquisa">
+            <button type="submit" aria-label="Pesquisar">⌕</button>
+
+            <input
+                type="search"
+                id="pesquisa"
+                placeholder="O que você está procurando?"
+                autocomplete="off"
+            >
+        </form>
+
+        <div class="perfil-usuario">
+            <a href="perfilUser.html" class="icone-usuario">
+                <img
+                    src="../img/user.png"
+                    alt="Foto do usuário"
+                    id="fotoCabecalho"
+                >
+            </a>
+
+            <span id="saudacaoUsuario">Boa leitura!</span>
+        </div>
+
+    </header>
+
+    <main class="conteudo-perfil">
+
+        <!-- Informações e estatísticas -->
+        <section class="resumo-perfil">
+
+            
+            <div class="identificacao-perfil">
+
+                <div class="area-foto-perfil">
+
+                    <img
+                        src="../img/user.png"
+                        alt="Foto de perfil"
+                        class="foto-perfil"
+                        id="fotoPerfil"
+                    >
+
+                    <label for="inputFotoPerfil" class="botao-alterar-foto">
+                        Alterar foto
+                    </label>
+
+                    <input
+                        type="file"
+                        id="inputFotoPerfil"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+                <div class="informacoes-usuario">
+                    <h1 id="nomeUsuario">Carregando...</h1>
+                    <p id="grupoUsuario">Grupo...</p>
+                </div>
+            </div>
+
+
+            <div class="cards-estatisticas">
+
+                <article class="card-estatistica">
+                    <h3>Paginômetro</h3>
+                    <strong id="totalPaginas">0</strong>
+                    <span>Páginas</span>
+                </article>
+
+                <article class="card-estatistica">
+                    <h3>Lendo</h3>
+                    <strong id="livrosLendo">0</strong>
+                    <span>Livros</span>
+                </article>
+
+                <article class="card-estatistica">
+                    <h3>Lidos</h3>
+                    <strong id="livrosLidos">0</strong>
+                    <span>Livros</span>
+                </article>
+
+                <article class="card-estatistica">
+                    <h3>Quero ler</h3>
+                    <strong id="livrosQueroLer">0</strong>
+                    <span>Livros</span>
+                </article>
+
+                <article class="card-estatistica">
+                    <h3>Favoritos</h3>
+                    <strong id="totalFavoritos">0</strong>
+                    <span>Livros</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Abas -->
+        <nav class="abas-perfil" aria-label="Seções do perfil">
+
+            <button
+                type="button"
+                class="aba ativa"
+                id="abaEu"
+                aria-selected="true"
+            >
+                Eu
+            </button>
+
+            <button
+                type="button"
+                class="aba"
+                id="abaGrupo"
+                aria-selected="false"
+            >
+                Meu Grupo
+            </button>
+
+        </nav>
+
+        <!-- Conteúdo da aba Eu -->
+        <section class="conteudo-aba ativa" id="conteudoEu">
+
+            <div class="historico-leitura">
+                <div id="listaHistorico">
+                    <p class="mensagem-vazia">Carregando histórico de leitura...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Conteúdo da aba Meu Grupo -->
+        <section class="conteudo-aba" id="conteudoGrupo">
+
+            <div class="ranking-grupo">
+                <h2>Ranking do grupo</h2>
+
+                <div id="listaRanking">
+                    <p class="mensagem-vazia">Carregando informações do grupo...</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/perfilUser.js"></script>
+
+</body>
+</html>

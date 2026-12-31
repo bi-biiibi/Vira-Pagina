@@ -34,8 +34,9 @@ const nomesPorGrupo = {
         "Arthur",
         "Isabele",
         "Ygor"
-    ]
+    ],
 
+    "Grupo 5": ["Teste"]
 };
 
 // Controlar os campos quando ADM for selecionado
@@ -126,7 +127,7 @@ formulario.addEventListener("submit", async function(event) {
 
             } else {
 
-                window.location.href = "usuario.html";
+                window.location.href = "pagInicial_user.html";
 
             }
 

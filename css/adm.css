@@ -1,0 +1,149 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e9e7e5;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+
+.cabecalho-admin {
+    width: 100%;
+    min-height: 20px;
+    background-color: #0b396b;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+
+    padding: 25px 30px;
+}
+
+/* ÁREAS DE GERENCIAMENTO */
+
+.area-gerenciamento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    position: relative;
+}
+
+/* BOTÕES */
+
+.botao-gerenciar {
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 36px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s;
+}
+
+.botao-gerenciar:hover {
+    opacity: 0.8;
+}
+
+/* MENUS */
+
+.menu-admin {
+    width: 325px;
+
+    background-color: #dcdce3;
+    border-radius: 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px 15px;
+    gap: 5px;
+
+    position: absolute;
+    top: 65px;
+
+    z-index: 10;
+
+    /* ESCONDIDO INICIALMENTE */
+    display: none;
+}
+
+/* SETA */
+
+.menu-admin::before {
+    content: "";
+
+    position: absolute;
+    top: -40px;
+
+    width: 0;
+    height: 0;
+
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 45px solid #dcdce3;
+}
+
+/* MENU ABERTO */
+
+.menu-admin.aberto {
+    display: flex;
+}
+
+/* OPÇÕES */
+
+.menu-admin a {
+    color: #111;
+    text-decoration: none;
+
+    font-size: 23px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.menu-admin a:hover {
+    color: #0b396b;
+}
+
+/* CONTEÚDO */
+
+.conteudo-admin {
+    width: 100%;
+    min-height: calc(100vh - 132px);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 750px) {
+
+    .cabecalho-admin {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .botao-gerenciar {
+        font-size: 28px;
+    }
+
+    .menu-admin {
+        position: relative;
+        top: auto;
+        margin-top: 30px;
+
+        max-width: 325px;
+        width: 90vw;
+    }
+
+}

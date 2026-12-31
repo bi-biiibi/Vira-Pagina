@@ -1,0 +1,690 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e9e7e5;
+    color: #102f50;
+}
+
+
+/* =========================================
+   2. CABEÇALHO
+========================================= */
+
+.cabecalho {
+    width: 100%;
+    height: 75px;
+    padding: 0 3%;
+    background-color: #073767;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo img {
+    width: 80px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Pesquisa */
+
+.barra-pesquisa {
+    width: 45%;
+    height: 38px;
+    padding: 0 15px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: #6287ad;
+    border-radius: 25px;
+}
+
+.barra-pesquisa button {
+    border: none;
+    background: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.barra-pesquisa input {
+    width: 100%;
+    padding: 8px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: white;
+    font-size: 15px;
+}
+
+.barra-pesquisa input::placeholder {
+    color: #f1f3f5;
+}
+
+/* Perfil do cabeçalho */
+
+.perfil-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.icone-usuario img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   3. CONTEÚDO DO PERFIL
+========================================= */
+
+.conteudo-perfil {
+    width: 100%;
+    max-width: 1300px;
+    min-height: calc(100vh - 75px);
+    margin: 0 auto;
+    padding: 50px 4%;
+
+    background-color: #e9e7e5;
+}
+
+
+/* =========================================
+   4. RESUMO DO PERFIL
+========================================= */
+
+.resumo-perfil {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    grid-template-rows: auto auto;
+
+    align-items: center;
+    column-gap: 30px;
+    row-gap: 15px;
+}
+
+.identificacao-perfil {
+    display: contents;
+}
+
+.foto-perfil {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    width: 175px;
+    height: 175px;
+
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #f8f8f8;
+}
+
+/* Informações do usuário */
+
+.informacoes-usuario {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+
+    text-align: left;
+    align-self: end;
+}
+
+.informacoes-usuario h1 {
+    font-size: 23px;
+    color: #494949;
+    margin: 0;
+}
+
+.informacoes-usuario p {
+    font-size: 17px;
+    color: #555;
+    margin: 0;
+}
+
+.informacoes-usuario p::before {
+    content: "|";
+    margin-right: 12px;
+    color: #888;
+}
+
+
+/* =========================================
+   5. CARTÕES DE ESTATÍSTICAS
+========================================= */
+
+.cards-estatisticas {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card-estatistica {
+    min-height: 145px;
+    padding: 15px 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #d3d2d4;
+    border-radius: 25px;
+    text-align: center;
+}
+
+.card-estatistica h3 {
+    margin-bottom: 22px;
+
+    color: #111;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.card-estatistica strong {
+    margin-bottom: 3px;
+
+    color: #0862ae;
+    font-size: 30px;
+}
+
+.card-estatistica span {
+    color: #222;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   6. ABAS DO PERFIL
+========================================= */
+
+.abas-perfil {
+    width: calc(100% - 220px);
+    margin: 55px 0 30px 220px;
+
+    display: flex;
+    justify-content: center;
+
+    border-bottom: 2px solid #cecece;
+}
+
+.aba {
+    width: 50%;
+    padding: 14px;
+
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    background: transparent;
+    color: #555;
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.aba.ativa {
+    color: #0862ae;
+    border-bottom-color: #0862ae;
+    font-weight: bold;
+}
+
+/* Conteúdo das abas */
+
+.conteudo-aba {
+    display: none;
+
+    width: calc(100% - 220px);
+    margin-left: 220px;
+}
+
+.conteudo-aba.ativa {
+    display: block;
+}
+
+
+/* =========================================
+   7. HISTÓRICO DE LEITURA
+========================================= */
+
+.historico-leitura {
+    width: 100%;
+}
+
+.item-historico {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+/* Data */
+
+.data-historico {
+    width: 120px;
+    min-width: 120px;
+    height: 115px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ceccd0;
+    border-radius: 13px;
+    color: #073767;
+}
+
+.data-historico strong {
+    font-size: 23px;
+}
+
+.data-historico span {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Capa */
+
+.capa-historico {
+    width: 82px;
+    height: 115px;
+
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Detalhes */
+
+.detalhes-historico {
+    flex: 2;
+    min-width: 0;
+    color: #111;
+}
+
+.detalhes-historico h3 {
+    display: inline;
+    margin: 0;
+
+    font-size: 17px;
+}
+
+.detalhes-historico p {
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+
+/* Título e volume na mesma linha */
+
+.identificacao-livro-historico {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.titulo-historico {
+    margin: 0;
+
+    font-size: 15px;
+}
+
+.volume-historico {
+    display: inline;
+    margin: 0;
+
+    color: #555;
+    font-size: 15px;
+}
+
+.volume-historico::before {
+    content: "|";
+    margin-right: 5px;
+    color: #888;
+}
+
+/* Tipo de atividade */
+
+.tipo-atividade {
+    margin-bottom: -2px;
+
+    color: #073767;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Barra de progresso */
+
+.barra-progresso-historico {
+    width: 100%;
+    height: 8px;
+    margin-top: 12px;
+
+    background-color: #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progresso-historico {
+    height: 100%;
+
+    background-color: #073767;
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+/* Porcentagem e páginas */
+
+.dados-progresso-historico {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 8px;
+    margin-bottom: 2px;
+
+    color: #222;
+}
+
+.porcentagem-historico {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.paginas-historico {
+    font-size: 14px;
+    text-align: right;
+}
+
+/* Mensagem quando não existe histórico */
+
+.mensagem-vazia {
+    padding: 25px;
+
+    color: #555;
+    text-align: center;
+}
+
+
+/* =========================================
+   8. RANKING DO GRUPO
+========================================= */
+
+.ranking-grupo h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.item-ranking {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 20px;
+    margin-bottom: 10px;
+
+    background-color: #d3d2d4;
+    border-radius: 12px;
+    color: #073767;
+}
+
+.item-ranking.primeiro-lugar {
+    border-left: 5px solid #d5a33b;
+}
+
+
+/* =========================================
+   9. RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .conteudo-perfil {
+        padding: 35px 4%;
+    }
+
+    .resumo-perfil {
+        grid-template-columns: 150px 1fr;
+        column-gap: 20px;
+    }
+
+    .foto-perfil {
+        width: 140px;
+        height: 140px;
+    }
+
+    .cards-estatisticas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card-estatistica {
+        min-height: 125px;
+    }
+
+    .abas-perfil,
+    .conteudo-aba {
+        width: calc(100% - 170px);
+        margin-left: 170px;
+    }
+}
+
+
+/* =========================================
+   10. RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* Cabeçalho */
+
+    .cabecalho {
+        height: auto;
+        min-height: 75px;
+        padding: 10px 4%;
+
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 65px;
+    }
+
+    .barra-pesquisa {
+        order: 3;
+        width: 100%;
+    }
+
+    .perfil-usuario {
+        font-size: 13px;
+    }
+
+    .perfil-usuario img {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* Resumo do perfil */
+
+    .resumo-perfil {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 18px;
+    }
+
+    .foto-perfil {
+        grid-column: 1;
+        grid-row: auto;
+
+        width: 130px;
+        height: 130px;
+    }
+
+    .informacoes-usuario {
+        grid-column: 1;
+        grid-row: auto;
+
+        text-align: center;
+    }
+
+    /* Estatísticas */
+
+    .cards-estatisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .card-estatistica {
+        min-height: 115px;
+    }
+
+    /* Abas */
+
+    .abas-perfil,
+    .conteudo-aba {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .aba {
+        font-size: 19px;
+    }
+
+    /* Histórico */
+
+    .item-historico {
+        gap: 8px;
+    }
+
+    .data-historico {
+        width: 65px;
+        min-width: 65px;
+        height: 90px;
+    }
+
+    .data-historico strong {
+        font-size: 19px;
+    }
+
+    .data-historico span {
+        font-size: 14px;
+    }
+
+    .capa-historico {
+        width: 55px;
+        height: 90px;
+    }
+
+    .detalhes-historico h3 {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .barra-progresso-historico {
+        height: 10px;
+        margin-top: 8px;
+    }
+
+    .porcentagem-historico {
+        font-size: 13px;
+    }
+
+    .paginas-historico {
+        font-size: 11px;
+    }
+
+    .dados-progresso-historico {
+        gap: 5px;
+    }
+}
+
+
+/* ÁREA DA FOTO DE PERFIL */
+
+.area-foto-perfil {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.area-foto-perfil .foto-perfil {
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* BOTÃO ALTERAR FOTO */
+
+.botao-alterar-foto {
+    padding: 9px 18px;
+
+    background-color: #073767;
+    color: white;
+
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.botao-alterar-foto:hover {
+    background-color: #0862ae;
+}
+
+/* CELULAR */
+
+@media (max-width: 900px) {
+    .area-foto-perfil .foto-perfil {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+@media (max-width: 600px) {
+    .area-foto-perfil {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .area-foto-perfil .foto-perfil {
+        width: 130px;
+        height: 130px;
+    }
+}

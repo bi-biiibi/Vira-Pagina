@@ -1,13 +1,27 @@
 # Arquivos de ambiente e senhas
 .env
+.env.*
 backend/.env
 
 # Dependências do Node.js
 node_modules/
+**/node_modules/
 
 # Arquivos temporários
 *.log
+*.tmp
 .DS_Store
+desktop.ini
 
-# Configurações locais do VS Code
+# Configurações locais
 .vscode/
+
+# Backups e arquivos compactados
+*.zip
+*.bak
+
+# Arquivos enviados pelo sistema
+backend/uploads/
+
+# Capas dos livros
+img/capas/
