@@ -126,7 +126,7 @@ formulario.addEventListener("submit", async function(event) {
 
             } else {
 
-                window.location.href = "pagInicial_user.html";
+                window.location.href = "/html/pagInicial_user.html";
 
             }
 
