@@ -105,14 +105,13 @@ formulario.addEventListener("submit", async function(event) {
     try {
 
         const resposta = await fetch(
-            "http://localhost:3000/login",
+            "https://vira-pagina-backend.onrender.com/login",
             {
                 method: "POST",
-
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify(dados)
             }
         );
