@@ -132,6 +132,8 @@ const uploadFotoPerfil = multer({
     }
 });
 
+app.set("trust proxy", 1);
+
 // Disponibilizar somente os arquivos necessários ao frontend
 app.use("/css", express.static(path.join(__dirname, "../css")));
 app.use("/js", express.static(path.join(__dirname, "../js")));
@@ -142,7 +144,11 @@ app.use("/fotos-perfil", express.static(pastaFotosPerfil));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Configurações
-app.use(cors());
+app.use(cors({
+    origin: "https://vira-pagina.onrender.com",
+    credentials: true
+}));
+
 app.use(express.json());
 
 // Conexão com o banco de dados
@@ -189,11 +195,10 @@ app.use(session
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie:
-    {
+    cookie: {
         httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        secure: true,
+        sameSite: "none",
         maxAge: 1000 * 60 * 60 * 2
     }
 }));
